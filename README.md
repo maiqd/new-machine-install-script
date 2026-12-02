@@ -1,44 +1,59 @@
-# chocolatey-install-script
-Install programs using chocolatey
+# new-machine-install-script
 
->Running in <b>Administrator</b> Powershell
-## Install Chocolatey
-With PowerShell, you must ensure Get-ExecutionPolicy is not Restricted. We suggest using Bypass to bypass the policy to get things installed or AllSigned for quite a bit more security.
-`Run Get-ExecutionPolicy`. If it returns **Restricted**, then run `Set-ExecutionPolicy AllSigned` or `Set-ExecutionPolicy Bypass -Scope Process`.
+Install a shared app catalog on a new Windows or macOS machine.
 
-You can either install Chocolatey manually using this installation URL: https://chocolatey.org/install#individual, or install it automatically by following the steps in the installation script.
+The package list lives in [`apps.json`](apps.json). Windows defaults to **winget**. Chocolatey is optional. macOS uses **Homebrew**.
 
-## Install Git
-Git is already included in the script. You can simply copy the script and run it locally.
+## Windows
 
-## Running installation script
-Navigate git folder 
-Open Powershell as **Administrator** 
-Run command if you already installed Chocolatey
-```sh
+Run in **Administrator** PowerShell from this folder.
+
+### winget (default)
+
+Requires App Installer / winget (included on current Windows 10/11).
+
+```powershell
 ./batch-install.ps1
 ```
-Run this command if you did not install Chocolatey
-```sh
+
+### Chocolatey
+
+```powershell
+./batch-install.ps1 -Manager Chocolatey -InstallChocolatey
+```
+
+If Chocolatey is already installed:
+
+```powershell
+./batch-install.ps1 -Manager Chocolatey
+```
+
+Legacy flag still works and selects Chocolatey with bootstrap:
+
+```powershell
 ./batch-install.ps1 -installChoco 1
 ```
-## Programes included in shell script
-- googlechrome 
-- nvm.portable
-- Foxit PDF Reader
-- notepadplusplus 
-- winrar 
-- vscode 
-- azure-cli 
-- docker-desktop 
-- dbeaver 
-- obs-studio 
-- drawio 
-- mobaxterm 
-- lightshot 
-- notion
-- flow-launcher
-- linqpad
-- git
-- postman
-- beyondcompare
+
+### Notes
+
+- Re-running is safe. Already-installed packages are not upgraded (`--no-upgrade` / equivalent).
+- WSL is installed with `wsl --install --no-distribution` immediately before Docker Desktop. A **reboot may be required** before Docker works after the first WSL install.
+- Failed packages are listed at the end; the script exits `1` if any failed.
+
+## macOS
+
+Run in a normal terminal from this folder:
+
+```bash
+./install.sh
+```
+
+- Installs Homebrew only if `brew` is missing (`NONINTERACTIVE=1`).
+- Builds a temporary Brewfile from `apps.json` and runs `brew bundle install --no-upgrade`.
+- Windows-only apps (and the WSL step) are skipped and printed.
+- Re-running is safe and does not upgrade already-installed packages.
+- After install, add the `nvm` shell snippet Homebrew prints so `nvm` works in new terminals.
+
+## Apps
+
+See [`apps.json`](apps.json) for the full list and package ids (`winget`, `choco`, `brew`).

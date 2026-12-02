@@ -1,0 +1,137 @@
+{
+  "apps": [
+    {
+      "name": "Google Chrome",
+      "winget": "Google.Chrome",
+      "choco": "googlechrome",
+      "brew": "google-chrome",
+      "brewKind": "cask"
+    },
+    {
+      "name": "NVM",
+      "winget": "CoreyButler.NVMforWindows",
+      "choco": "nvm.portable",
+      "brew": "nvm",
+      "brewKind": "formula"
+    },
+    {
+      "name": "Notepad++",
+      "winget": "Notepad++.Notepad++",
+      "choco": "notepadplusplus"
+    },
+    {
+      "name": "Foxit PDF Reader",
+      "winget": "Foxit.FoxitReader",
+      "choco": "foxitreader",
+      "brew": "foxitreader",
+      "brewKind": "cask"
+    },
+    {
+      "name": "WinRAR",
+      "winget": "RARLab.WinRAR",
+      "choco": "winrar"
+    },
+    {
+      "name": "Visual Studio Code",
+      "winget": "Microsoft.VisualStudioCode",
+      "choco": "vscode",
+      "brew": "visual-studio-code",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Azure CLI",
+      "winget": "Microsoft.AzureCLI",
+      "choco": "azure-cli",
+      "brew": "azure-cli",
+      "brewKind": "formula"
+    },
+    {
+      "name": "DBeaver",
+      "winget": "DBeaver.DBeaver.Community",
+      "choco": "dbeaver",
+      "brew": "dbeaver-community",
+      "brewKind": "cask"
+    },
+    {
+      "name": "OBS Studio",
+      "winget": "OBSProject.OBSStudio",
+      "choco": "obs-studio",
+      "brew": "obs",
+      "brewKind": "cask"
+    },
+    {
+      "name": "draw.io",
+      "winget": "JGraph.Draw",
+      "choco": "drawio",
+      "brew": "drawio",
+      "brewKind": "cask"
+    },
+    {
+      "name": "MobaXterm",
+      "winget": "Mobatek.MobaXterm",
+      "choco": "mobaxterm"
+    },
+    {
+      "name": "Lightshot",
+      "winget": "Skillbrains.Lightshot",
+      "choco": "lightshot"
+    },
+    {
+      "name": "Notion",
+      "winget": "Notion.Notion",
+      "choco": "notion",
+      "brew": "notion",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Flow Launcher",
+      "winget": "Flow-Launcher.Flow-Launcher",
+      "choco": "flow-launcher"
+    },
+    {
+      "name": "LINQPad",
+      "winget": "LINQPad.LINQPad.8",
+      "choco": "linqpad",
+      "brew": "linqpad",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Postman",
+      "winget": "Postman.Postman",
+      "choco": "postman",
+      "brew": "postman",
+      "brewKind": "cask"
+    },
+    {
+      "name": "WSL",
+      "run": "wsl --install --no-distribution"
+    },
+    {
+      "name": "Docker Desktop",
+      "winget": "Docker.DockerDesktop",
+      "choco": "docker-desktop",
+      "brew": "docker",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Git",
+      "winget": "Git.Git",
+      "choco": "git.install",
+      "chocoParams": "/Editor:VisualStudioCode /WindowsTerminalProfile",
+      "brew": "git",
+      "brewKind": "formula"
+    },
+    {
+      "name": "Beyond Compare",
+      "winget": "ScooterSoftware.BeyondCompare.5",
+      "choco": "beyondcompare",
+      "brew": "beyond-compare",
+      "brewKind": "cask"
+    },
+    {
+      "name": "PowerToys",
+      "winget": "Microsoft.PowerToys",
+      "choco": "powertoys"
+    }
+  ]
+}

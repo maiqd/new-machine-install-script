@@ -3,7 +3,8 @@ param(
     [ValidateSet('Winget', 'Chocolatey')]
     [string]$Manager = 'Winget',
     [switch]$InstallChocolatey,
-    [bool]$installChoco = $false
+    [bool]$installChoco = $false,
+    [switch]$SkipPrompt
 )
 
 $ErrorActionPreference = 'Continue'
@@ -67,6 +68,113 @@ function Get-CatalogApps {
     }
 
     return @($catalog.apps)
+}
+
+function Get-PlatformApps {
+    param(
+        [object[]]$Apps,
+        [string]$PackageManager
+    )
+
+    if ($PackageManager -eq 'Chocolatey') {
+        return @($Apps | Where-Object { $_.choco -or $_.run })
+    }
+
+    return @($Apps | Where-Object { $_.winget -or $_.run })
+}
+
+function Select-AppsInteractively {
+    param([object[]]$Apps)
+
+    if ($Apps.Count -eq 0) {
+        return @()
+    }
+
+    $selected = [bool[]]::new($Apps.Count)
+    for ($i = 0; $i -lt $Apps.Count; $i++) {
+        $selected[$i] = $true
+    }
+    $index = 0
+    $windowTop = 0
+    $headerLines = 4
+    $cancelled = $false
+    $confirmed = $false
+
+    [Console]::CursorVisible = $false
+    try {
+        while (-not $confirmed -and -not $cancelled) {
+            $windowHeight = [Math]::Max(5, [Console]::WindowHeight - $headerLines - 2)
+            if ($index -lt $windowTop) {
+                $windowTop = $index
+            }
+            if ($index -ge ($windowTop + $windowHeight)) {
+                $windowTop = $index - $windowHeight + 1
+            }
+
+            Clear-Host
+            Write-Host 'Select apps to install'
+            Write-Host 'Up/Down move  Space toggle  A all  N none  Enter confirm  Q cancel'
+            Write-Host ''
+
+            $windowBottom = [Math]::Min($Apps.Count - 1, $windowTop + $windowHeight - 1)
+            for ($i = $windowTop; $i -le $windowBottom; $i++) {
+                $marker = if ($selected[$i]) { '[x]' } else { '[ ]' }
+                $cursor = if ($i -eq $index) { '>' } else { ' ' }
+                $line = "{0} {1} {2}" -f $cursor, $marker, $Apps[$i].name
+                if ($i -eq $index) {
+                    Write-Host $line -ForegroundColor Cyan
+                }
+                else {
+                    Write-Host $line
+                }
+            }
+
+            $key = [Console]::ReadKey($true)
+            switch ($key.Key) {
+                ([ConsoleKey]::UpArrow) {
+                    if ($index -gt 0) { $index-- }
+                }
+                ([ConsoleKey]::DownArrow) {
+                    if ($index -lt ($Apps.Count - 1)) { $index++ }
+                }
+                ([ConsoleKey]::Spacebar) {
+                    $selected[$index] = -not $selected[$index]
+                }
+                ([ConsoleKey]::A) {
+                    for ($i = 0; $i -lt $selected.Length; $i++) { $selected[$i] = $true }
+                }
+                ([ConsoleKey]::N) {
+                    for ($i = 0; $i -lt $selected.Length; $i++) { $selected[$i] = $false }
+                }
+                ([ConsoleKey]::Enter) {
+                    $confirmed = $true
+                }
+                ([ConsoleKey]::Q) {
+                    $cancelled = $true
+                }
+                ([ConsoleKey]::Escape) {
+                    $cancelled = $true
+                }
+            }
+        }
+    }
+    finally {
+        [Console]::CursorVisible = $true
+        Clear-Host
+    }
+
+    if ($cancelled) {
+        return $null
+    }
+
+    $result = [System.Collections.Generic.List[object]]::new()
+    for ($i = 0; $i -lt $Apps.Count; $i++) {
+        if ($selected[$i]) {
+            $result.Add($Apps[$i])
+        }
+    }
+
+    return , $result.ToArray()
 }
 
 function Invoke-RunStep {
@@ -302,6 +410,27 @@ else {
     $wingetVersion = (& winget --version) 2>$null
     Write-Host "Using winget version: $wingetVersion"
 }
+
+$apps = Get-PlatformApps -Apps $apps -PackageManager $Manager
+if ($apps.Count -eq 0) {
+    Write-Host 'No apps available for this package manager.'
+    exit 0
+}
+
+if (-not $SkipPrompt) {
+    $apps = Select-AppsInteractively -Apps $apps
+    if ($null -eq $apps) {
+        Write-Host 'Cancelled. No apps installed.'
+        exit 0
+    }
+
+    if ($apps.Count -eq 0) {
+        Write-Host 'No apps selected. Nothing to install.'
+        exit 0
+    }
+}
+
+Write-Host ("Installing {0} selected app(s)..." -f $apps.Count)
 
 $segment = [System.Collections.Generic.List[object]]::new()
 foreach ($app in $apps) {

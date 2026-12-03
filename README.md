@@ -4,6 +4,29 @@ Install a shared app catalog on a new Windows or macOS machine.
 
 The package list lives in [`apps.json`](apps.json). Windows defaults to **winget**. Chocolatey is optional. macOS uses **Homebrew**.
 
+## App checklist
+
+Both installers open a terminal checklist before installing. All applicable apps start selected.
+
+| Key | Action |
+|---|---|
+| Up / Down | Move |
+| Space | Toggle current app |
+| A | Select all |
+| N | Clear all |
+| Enter | Install selected |
+| Q / Esc | Cancel |
+
+Skip the checklist:
+
+```powershell
+./batch-install.ps1 -SkipPrompt
+```
+
+```bash
+./install.sh --yes
+```
+
 ## Windows
 
 Run in **Administrator** PowerShell from this folder.
@@ -51,7 +74,7 @@ Run in a normal terminal from this folder:
 - Installs Homebrew only if `brew` is missing (`NONINTERACTIVE=1`).
 - Builds a temporary Brewfile from `apps.json` and runs `brew bundle install --no-upgrade`.
 - Supports third-party taps (`brewTap`) and Mac App Store apps (`masId`; requires App Store sign-in).
-- Windows-only apps (and the WSL step) are skipped and printed.
+- Windows-only apps (and the WSL step) are omitted from the Mac checklist.
 - Apps with `manualNote` are listed for manual install (e.g. Z-Library).
 - Re-running is safe and does not upgrade already-installed packages.
 - After install, add the `nvm` shell snippet Homebrew prints so `nvm` works in new terminals.

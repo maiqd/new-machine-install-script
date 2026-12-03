@@ -132,6 +132,96 @@
       "name": "PowerToys",
       "winget": "Microsoft.PowerToys",
       "choco": "powertoys"
+    },
+    {
+      "name": "Zed",
+      "winget": "ZedIndustries.Zed",
+      "choco": "zed-editor",
+      "brew": "zed",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Cursor",
+      "winget": "Anysphere.Cursor",
+      "choco": "cursoride",
+      "brew": "cursor",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Warp Terminal",
+      "winget": "Warp.Warp",
+      "choco": "warp-terminal",
+      "brew": "warp",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Scroll Reverser",
+      "brew": "scroll-reverser",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Shottr",
+      "brew": "shottr",
+      "brewKind": "cask"
+    },
+    {
+      "name": "BetterDisplay",
+      "brew": "betterdisplay",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Boring Notch",
+      "brew": "boring-notch",
+      "brewKind": "cask",
+      "brewTap": "theboredteam/boring-notch"
+    },
+    {
+      "name": "Calibre",
+      "brew": "calibre",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Cloudflare WARP",
+      "brew": "cloudflare-warp",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Command X",
+      "masId": 6448461551
+    },
+    {
+      "name": "DockDoor",
+      "brew": "dockdoor",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Raycast",
+      "brew": "raycast",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Stats",
+      "brew": "stats",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Thaw",
+      "brew": "thaw",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Unzip",
+      "brew": "the-unarchiver",
+      "brewKind": "cask"
+    },
+    {
+      "name": "Z-Library",
+      "manualNote": "Not available via Homebrew. Install the desktop app from the official Z-Library site."
+    },
+    {
+      "name": "Windows App",
+      "brew": "windows-app",
+      "brewKind": "cask"
     }
   ]
 }

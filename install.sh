@@ -59,18 +59,46 @@ ensure_jq() {
 write_brewfile() {
   local brewfile_path="$1"
   local skipped=()
+  local manuals=()
+  local needs_mas=0
 
   : >"${brewfile_path}"
 
+  local taps
+  taps="$(jq -r '.apps[] | select(.brewTap != null) | .brewTap' "${CATALOG_PATH}" | sort -u)"
+  if [[ -n "${taps}" ]]; then
+    while IFS= read -r tap; do
+      [[ -z "${tap}" ]] && continue
+      printf 'tap "%s"\n' "${tap}" >>"${brewfile_path}"
+    done <<<"${taps}"
+  fi
+
+  if jq -e '.apps[] | select(.masId != null)' "${CATALOG_PATH}" >/dev/null 2>&1; then
+    needs_mas=1
+    printf 'brew "mas"\n' >>"${brewfile_path}"
+  fi
+
   while IFS= read -r row; do
-    local name brew_id brew_kind run_cmd
+    local name brew_id brew_kind run_cmd mas_id manual_note
     name="$(jq -r '.name' <<<"${row}")"
     brew_id="$(jq -r '.brew // empty' <<<"${row}")"
     brew_kind="$(jq -r '.brewKind // empty' <<<"${row}")"
     run_cmd="$(jq -r '.run // empty' <<<"${row}")"
+    mas_id="$(jq -r '.masId // empty' <<<"${row}")"
+    manual_note="$(jq -r '.manualNote // empty' <<<"${row}")"
+
+    if [[ -n "${manual_note}" ]]; then
+      manuals+=("${name}: ${manual_note}")
+      continue
+    fi
 
     if [[ -n "${run_cmd}" ]]; then
       skipped+=("${name}")
+      continue
+    fi
+
+    if [[ -n "${mas_id}" ]]; then
+      printf 'mas "%s", id: %s\n' "${name}" "${mas_id}" >>"${brewfile_path}"
       continue
     fi
 
@@ -97,6 +125,17 @@ write_brewfile() {
     for name in "${skipped[@]}"; do
       printf ' - %s\n' "${name}"
     done
+  fi
+
+  if ((${#manuals[@]} > 0)); then
+    step 'Manual installs required:'
+    for line in "${manuals[@]}"; do
+      printf ' - %s\n' "${line}"
+    done
+  fi
+
+  if ((needs_mas == 1)); then
+    step 'App Store apps need you signed in to the Mac App Store (mas).'
   fi
 }
 
